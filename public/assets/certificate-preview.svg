@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840">
+  <rect width="1200" height="840" fill="#1C1D20"/>
+  <rect x="36" y="36" width="1128" height="768" rx="18" fill="none" stroke="#FFC928" stroke-width="3"/>
+  <rect x="56" y="56" width="1088" height="728" rx="12" fill="none" stroke="#F2F4F1" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <circle cx="600" cy="186" r="56" fill="#FFC928" fill-opacity="0.14" stroke="#FFC928" stroke-width="2.5"/>
+  <path d="M600 152 L610 174 L634 176 L616 192 L621 215 L600 202 L579 215 L584 192 L566 176 L590 174 Z" fill="#FFC928"/>
+
+  <text x="600" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="6" fill="#FFC928">CERTIFICATE OF ACHIEVEMENT</text>
+  <text x="600" y="392" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="54" font-weight="700" fill="#F2F4F1">Sample Certificate Preview</text>
+  <rect x="420" y="424" width="360" height="3" fill="#FFC928"/>
+
+  <text x="600" y="492" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" fill="#F2F4F1" opacity="0.72">Upload your real certificate image inside #admin → Certificates</text>
+  <text x="600" y="534" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" fill="#F2F4F1" opacity="0.52">Each certificate card has its own dedicated image preview</text>
+
+  <line x1="220" y1="670" x2="460" y2="670" stroke="#F2F4F1" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="340" y="704" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2" fill="#F2F4F1" opacity="0.6">ISSUED BY</text>
+
+  <line x1="740" y1="670" x2="980" y2="670" stroke="#F2F4F1" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="860" y="704" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2" fill="#F2F4F1" opacity="0.6">VERIFIED ID</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <rect width="900" height="1200" fill="#F2F4F1"/>
+  <rect x="0" y="0" width="900" height="18" fill="#FFC928"/>
+  <rect x="0" y="18" width="900" height="164" fill="#1C1D20"/>
+  <text x="64" y="96" font-family="Space Grotesk, Arial, sans-serif" font-size="44" font-weight="700" fill="#F2F4F1">YOUR RESUME</text>
+  <text x="64" y="138" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="3" fill="#FFC928">UPLOAD YOUR RESUME IMAGE IN #ADMIN</text>
+
+  <text x="64" y="250" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" letter-spacing="2" fill="#1C1D20">PROFILE SUMMARY</text>
+  <rect x="64" y="264" width="120" height="4" fill="#FFC928"/>
+  <rect x="64" y="288" width="772" height="12" rx="4" fill="#1C1D20" opacity="0.18"/>
+  <rect x="64" y="314" width="720" height="12" rx="4" fill="#1C1D20" opacity="0.14"/>
+  <rect x="64" y="340" width="640" height="12" rx="4" fill="#1C1D20" opacity="0.14"/>
+
+  <text x="64" y="424" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" letter-spacing="2" fill="#1C1D20">EXPERIENCE</text>
+  <rect x="64" y="438" width="120" height="4" fill="#FFC928"/>
+  <rect x="64" y="466" width="320" height="16" rx="4" fill="#1C1D20" opacity="0.72"/>
+  <rect x="690" y="466" width="146" height="14" rx="4" fill="#FFC928"/>
+  <rect x="64" y="498" width="740" height="11" rx="4" fill="#1C1D20" opacity="0.15"/>
+  <rect x="64" y="520" width="660" height="11" rx="4" fill="#1C1D20" opacity="0.12"/>
+
+  <rect x="64" y="576" width="300" height="16" rx="4" fill="#1C1D20" opacity="0.72"/>
+  <rect x="690" y="576" width="146" height="14" rx="4" fill="#FFC928"/>
+  <rect x="64" y="608" width="720" height="11" rx="4" fill="#1C1D20" opacity="0.15"/>
+  <rect x="64" y="630" width="610" height="11" rx="4" fill="#1C1D20" opacity="0.12"/>
+
+  <text x="64" y="718" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" letter-spacing="2" fill="#1C1D20">EDUCATION</text>
+  <rect x="64" y="732" width="120" height="4" fill="#FFC928"/>
+  <rect x="64" y="760" width="420" height="16" rx="4" fill="#1C1D20" opacity="0.72"/>
+  <rect x="64" y="790" width="520" height="11" rx="4" fill="#1C1D20" opacity="0.15"/>
+
+  <text x="64" y="878" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" letter-spacing="2" fill="#1C1D20">SKILLS &amp; CERTIFICATIONS</text>
+  <rect x="64" y="892" width="160" height="4" fill="#FFC928"/>
+  <g fill="#1C1D20">
+    <rect x="64" y="920" width="130" height="36" rx="8" opacity="0.1"/>
+    <rect x="208" y="920" width="150" height="36" rx="8" opacity="0.1"/>
+    <rect x="372" y="920" width="120" height="36" rx="8" opacity="0.1"/>
+    <rect x="506" y="920" width="160" height="36" rx="8" opacity="0.1"/>
+    <rect x="680" y="920" width="140" height="36" rx="8" opacity="0.1"/>
+  </g>
+
+  <rect x="64" y="1038" width="772" height="94" rx="14" fill="#1C1D20"/>
+  <text x="450" y="1080" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="22" font-weight="600" fill="#F2F4F1">Replace With Your Resume Image</text>
+  <text x="450" y="1108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#FFC928">Open #admin → Resume Modal → Upload Image</text>
+</svg>

@@ -117,24 +117,25 @@ export default function AdminPanel({
 
   const handleUnlock = async (e) => {
     e.preventDefault();
-    if (!passwordInput) return;
+    const cleaned = passwordInput.trim();
+    if (!cleaned) return;
     setVerifying(true);
     setAuthError('');
-    const res = await verifyAdminLoginRemote(passwordInput);
+    const res = await verifyAdminLoginRemote(cleaned);
     setVerifying(false);
 
     if (res.ok) {
-      setSessionPass(passwordInput);
+      setSessionPass(cleaned);
       setUnlocked(true);
       setDraft(structuredClone(data));
       try {
-        sessionStorage.setItem(ADMIN_PASS_SESSION_KEY, passwordInput);
+        sessionStorage.setItem(ADMIN_PASS_SESSION_KEY, cleaned);
       } catch {
         // ignore
       }
-      refreshInbox(passwordInput);
+      refreshInbox(cleaned);
     } else {
-      setAuthError(res.error || 'Incorrect password. Access denied.');
+      setAuthError(res.error || 'Incorrect password (case-sensitive). Access denied.');
     }
   };
 

@@ -1,5 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -18,29 +19,6 @@ function escapeHtml(value: string): string {
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-async function sendResendEmail(
-  apiKey: string,
-  payload: Record<string, unknown>
-): Promise<{ ok: boolean; error?: string; id?: string }> {
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
-
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    return {
-      ok: false,
-      error: (data as { message?: string })?.message || `Resend HTTP ${res.status}`,
-    };
-  }
-  return { ok: true, id: (data as { id?: string })?.id };
 }
 
 function buildAdminEmailHtml(params: {
@@ -98,7 +76,7 @@ function buildUserConfirmationHtml(params: {
           <p style="margin:0;white-space:pre-wrap;color:rgba(242,244,241,0.86);">${escapeHtml(params.message)}</p>
         </div>
         <p style="margin:0;font-size:12px;color:rgba(242,244,241,0.52);">
-          — ${escapeHtml(params.brandName || "Portfolio Team")}
+          — ${escapeHtml(params.brandName || "Portfolio")}
         </p>
       </div>
     </div>
@@ -131,13 +109,15 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    const resendApiKey = Deno.env.get("RESEND_API_KEY");
-    if (!resendApiKey) {
+    const gmailUser = (Deno.env.get("GMAIL_USER") || "").trim();
+    const gmailAppPassword = (Deno.env.get("GMAIL_APP_PASSWORD") || "").replace(/\s+/g, "");
+
+    if (!gmailUser || !gmailAppPassword) {
       return new Response(
         JSON.stringify({
           ok: false,
           configured: false,
-          error: "RESEND_API_KEY secret is not configured yet.",
+          error: "GMAIL_USER or GMAIL_APP_PASSWORD secret is not configured yet.",
         }),
         { status: 200, headers: { ...CORS_HEADERS, "Content-Type": "application/json" } }
       );
@@ -145,7 +125,7 @@ Deno.serve(async (req: Request) => {
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL") || "";
     const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") || "";
-    let adminEmail = Deno.env.get("ADMIN_EMAIL") || "";
+    let adminEmail = gmailUser;
     let brandName = "Portfolio";
 
     if (supabaseUrl && supabaseAnonKey) {
@@ -153,14 +133,14 @@ Deno.serve(async (req: Request) => {
       const { data: settingsRows } = await sb
         .from("site_settings")
         .select("key, value")
-        .in("key", ["contact", "footer", "brand"]);
+        .in("key", ["contact", "brand"]);
 
       (settingsRows || []).forEach((row: { key: string; value: Record<string, string> }) => {
-        if (row.key === "contact" && !adminEmail && row.value?.email) {
-          adminEmail = row.value.email;
-        }
-        if (row.key === "footer" && !adminEmail && row.value?.email) {
-          adminEmail = row.value.email;
+        if (row.key === "contact" && row.value?.email && isValidEmail(row.value.email)) {
+          // Prefer real email over default placeholder
+          if (!row.value.email.includes("yourportfolio.com")) {
+            adminEmail = row.value.email;
+          }
         }
         if (row.key === "brand" && row.value?.name) {
           brandName = row.value.name;
@@ -168,40 +148,43 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    if (!adminEmail || !isValidEmail(adminEmail)) {
-      return new Response(
-        JSON.stringify({ ok: false, error: "Admin email is not configured or invalid." }),
-        { status: 200, headers: { ...CORS_HEADERS, "Content-Type": "application/json" } }
-      );
-    }
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: {
+        user: gmailUser,
+        pass: gmailAppPassword,
+      },
+    });
 
-    const fromAddress =
-      Deno.env.get("EMAIL_FROM") || `${brandName} <onboarding@resend.dev>`;
-
-    const [adminResult, userResult] = await Promise.all([
-      sendResendEmail(resendApiKey, {
-        from: fromAddress,
-        to: [adminEmail],
-        reply_to: email,
+    const [adminSend, userSend] = await Promise.allSettled([
+      transporter.sendMail({
+        from: `"${brandName}" <${gmailUser}>`,
+        to: adminEmail,
+        replyTo: email,
         subject: `[Portfolio] ${subject || "New message"} — ${name}`,
         html: buildAdminEmailHtml({ name, email, subject, message }),
       }),
-      sendResendEmail(resendApiKey, {
-        from: fromAddress,
-        to: [email],
-        reply_to: adminEmail,
+      transporter.sendMail({
+        from: `"${brandName}" <${gmailUser}>`,
+        to: email,
+        replyTo: adminEmail,
         subject: `We received your message${subject ? `: ${subject}` : ""}`,
         html: buildUserConfirmationHtml({ name, subject, message, brandName }),
       }),
     ]);
 
+    const adminSent = adminSend.status === "fulfilled";
+    const userSent = userSend.status === "fulfilled";
+
     return new Response(
       JSON.stringify({
-        ok: adminResult.ok || userResult.ok,
-        adminSent: adminResult.ok,
-        userSent: userResult.ok,
-        adminError: adminResult.error || null,
-        userError: userResult.error || null,
+        ok: adminSent || userSent,
+        adminSent,
+        userSent,
+        adminError: adminSend.status === "rejected" ? String(adminSend.reason) : null,
+        userError: userSend.status === "rejected" ? String(userSend.reason) : null,
       }),
       { status: 200, headers: { ...CORS_HEADERS, "Content-Type": "application/json" } }
     );

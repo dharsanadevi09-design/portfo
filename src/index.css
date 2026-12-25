@@ -1145,6 +1145,9 @@ img {
 }
 
 .footer-col-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-size: 0.9rem;
   color: var(--light-muted);
   text-align: left;
@@ -1154,6 +1157,17 @@ img {
 .footer-col-link:hover {
   color: var(--accent);
   transform: translateX(3px);
+}
+
+.footer-social-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.footer-col-link:hover .footer-social-icon {
+  opacity: 1;
 }
 
 /* Modals (Resume, Service, Project Case Study) */
@@ -1403,7 +1417,7 @@ img {
   .portrait-rail-column {
     position: relative;
     top: 0;
-    order: -1;
+    order: 2;
     max-width: 360px;
     width: 100%;
     margin: 0 auto;

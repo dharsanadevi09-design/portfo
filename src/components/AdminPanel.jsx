@@ -771,6 +771,35 @@ export default function AdminPanel({
             {/* 6. PROJECTS */}
             {activeTab === 'projects' && (
               <div>
+                <div className="admin-item-card" style={{ marginBottom: 22 }}>
+                  <p className="mono" style={{ fontSize: '0.72rem', color: 'var(--accent)', marginBottom: 12 }}>
+                    PROJECTS PAGE HEADING &amp; SUBTITLE
+                  </p>
+                  <div className="form-row-2">
+                    <div className="field">
+                      <label>Eyebrow</label>
+                      <input
+                        value={draft.projectsHeader?.eyebrow || ''}
+                        onChange={(e) => setSectionField('projectsHeader', 'eyebrow', e.target.value)}
+                      />
+                    </div>
+                    <div className="field">
+                      <label>Page Heading</label>
+                      <input
+                        value={draft.projectsHeader?.title || ''}
+                        onChange={(e) => setSectionField('projectsHeader', 'title', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="field" style={{ marginBottom: 0 }}>
+                    <label>Subtitle</label>
+                    <textarea
+                      value={draft.projectsHeader?.subtitle || ''}
+                      onChange={(e) => setSectionField('projectsHeader', 'subtitle', e.target.value)}
+                    />
+                  </div>
+                </div>
+
                 <div className="admin-item-head">
                   <h2 className="section-subhead" style={{ margin: 0 }}>
                     <span className="dot" /> Projects ({draft.projects.length})
@@ -886,6 +915,35 @@ export default function AdminPanel({
             {/* 7. EXPERIENCE */}
             {activeTab === 'experience' && (
               <div>
+                <div className="admin-item-card" style={{ marginBottom: 22 }}>
+                  <p className="mono" style={{ fontSize: '0.72rem', color: 'var(--accent)', marginBottom: 12 }}>
+                    EXPERIENCE &amp; EDUCATION PAGE HEADING &amp; SUBTITLE
+                  </p>
+                  <div className="form-row-2">
+                    <div className="field">
+                      <label>Eyebrow</label>
+                      <input
+                        value={draft.experienceHeader?.eyebrow || ''}
+                        onChange={(e) => setSectionField('experienceHeader', 'eyebrow', e.target.value)}
+                      />
+                    </div>
+                    <div className="field">
+                      <label>Page Heading</label>
+                      <input
+                        value={draft.experienceHeader?.title || ''}
+                        onChange={(e) => setSectionField('experienceHeader', 'title', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="field" style={{ marginBottom: 0 }}>
+                    <label>Subtitle</label>
+                    <textarea
+                      value={draft.experienceHeader?.subtitle || ''}
+                      onChange={(e) => setSectionField('experienceHeader', 'subtitle', e.target.value)}
+                    />
+                  </div>
+                </div>
+
                 <div className="admin-item-head">
                   <h2 className="section-subhead" style={{ margin: 0 }}>
                     <span className="dot" /> Work Experience ({draft.experience.length})
@@ -1016,6 +1074,35 @@ export default function AdminPanel({
             {/* 9. SKILLS */}
             {activeTab === 'skills' && (
               <div>
+                <div className="admin-item-card" style={{ marginBottom: 22 }}>
+                  <p className="mono" style={{ fontSize: '0.72rem', color: 'var(--accent)', marginBottom: 12 }}>
+                    SKILLS &amp; CERTIFICATES PAGE HEADING &amp; SUBTITLE
+                  </p>
+                  <div className="form-row-2">
+                    <div className="field">
+                      <label>Eyebrow</label>
+                      <input
+                        value={draft.skillsHeader?.eyebrow || ''}
+                        onChange={(e) => setSectionField('skillsHeader', 'eyebrow', e.target.value)}
+                      />
+                    </div>
+                    <div className="field">
+                      <label>Page Heading</label>
+                      <input
+                        value={draft.skillsHeader?.title || ''}
+                        onChange={(e) => setSectionField('skillsHeader', 'title', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="field" style={{ marginBottom: 0 }}>
+                    <label>Subtitle</label>
+                    <textarea
+                      value={draft.skillsHeader?.subtitle || ''}
+                      onChange={(e) => setSectionField('skillsHeader', 'subtitle', e.target.value)}
+                    />
+                  </div>
+                </div>
+
                 <div className="admin-item-head">
                   <h2 className="section-subhead" style={{ margin: 0 }}>
                     <span className="dot" /> Skills ({draft.skills.length})
@@ -1041,7 +1128,7 @@ export default function AdminPanel({
                 {draft.skills.map((sk, i) => (
                   <div key={sk.id} className="admin-item-card">
                     <div className="admin-item-head">
-                      <strong>{sk.domain} ({sk.score}%)</strong>
+                      <strong>{sk.domain}</strong>
                       <button type="button" className="btn btn-danger btn-sm" onClick={() => removeArrayItem(['skills'], i)}>
                         <Trash2 size={13} /> Delete
                       </button>
@@ -1052,13 +1139,9 @@ export default function AdminPanel({
                         <input value={sk.axis} onChange={(e) => updateArrayItem(['skills'], i, { axis: e.target.value })} />
                       </div>
                       <div className="field">
-                        <label>Score (0 – 100)</label>
-                        <input type="number" min="0" max="100" value={sk.score} onChange={(e) => updateArrayItem(['skills'], i, { score: Number(e.target.value) })} />
+                        <label>Domain Title</label>
+                        <input value={sk.domain} onChange={(e) => updateArrayItem(['skills'], i, { domain: e.target.value })} />
                       </div>
-                    </div>
-                    <div className="field">
-                      <label>Domain Title</label>
-                      <input value={sk.domain} onChange={(e) => updateArrayItem(['skills'], i, { domain: e.target.value })} />
                     </div>
                     <div className="field">
                       <label>Description</label>
@@ -1090,6 +1173,7 @@ export default function AdminPanel({
                         issuer: 'Issuing Organization',
                         year: '2026',
                         credentialId: '',
+                        companyIcon: '',
                         image: '/assets/certificate-preview.svg',
                       })
                     }
@@ -1124,6 +1208,51 @@ export default function AdminPanel({
                         <input value={cert.credentialId || ''} onChange={(e) => updateArrayItem(['certificates'], i, { credentialId: e.target.value })} />
                       </div>
                     </div>
+
+                    {/* Company Icon Image */}
+                    <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', marginBottom: 14 }}>
+                      <div className={`cert-icon-box ${cert.companyIcon ? 'has-image' : ''}`} style={{ marginBottom: 0 }}>
+                        {cert.companyIcon ? (
+                          <img src={cert.companyIcon} alt="Company icon" className="cert-company-logo" />
+                        ) : (
+                          <span className="mono" style={{ fontSize: '0.62rem' }}>LOGO</span>
+                        )}
+                      </div>
+                      <div className="field" style={{ flex: 1, minWidth: 200, marginBottom: 0 }}>
+                        <label>Company Icon Image URL (or upload logo)</label>
+                        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                          <input
+                            style={{ flex: 1, minWidth: 160 }}
+                            placeholder="https://... or upload PNG/SVG"
+                            value={cert.companyIcon || ''}
+                            onChange={(e) => updateArrayItem(['certificates'], i, { companyIcon: e.target.value })}
+                          />
+                          <label className="btn btn-outline btn-sm" style={{ cursor: 'pointer' }}>
+                            <Upload size={13} /> Upload Icon
+                            <input
+                              type="file"
+                              accept="image/*"
+                              hidden
+                              onChange={(e) => {
+                                const f = e.target.files?.[0];
+                                if (f) handlePhotoUpload(f, (url) => updateArrayItem(['certificates'], i, { companyIcon: url }), 256);
+                              }}
+                            />
+                          </label>
+                          {cert.companyIcon && (
+                            <button
+                              type="button"
+                              className="btn btn-outline btn-sm"
+                              onClick={() => updateArrayItem(['certificates'], i, { companyIcon: '' })}
+                            >
+                              Clear
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Full Certificate Image */}
                     <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}>
                       <img
                         src={cert.image || '/assets/certificate-preview.svg'}

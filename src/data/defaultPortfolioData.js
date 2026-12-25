@@ -88,6 +88,27 @@ export const DEFAULT_PORTFOLIO_DATA = {
     ],
   },
 
+  projectsHeader: {
+    eyebrow: '03 / Projects',
+    title: 'Selected 3D Work',
+    subtitle:
+      'Filter by discipline or click any project card to inspect full architecture notes, metrics, and technical stack.',
+  },
+
+  experienceHeader: {
+    eyebrow: '04 / Experience & Education',
+    title: 'Career & Education',
+    subtitle:
+      'Professional timeline alongside academic background and foundational engineering milestones.',
+  },
+
+  skillsHeader: {
+    eyebrow: '05 / Skills & Certificates',
+    title: 'Skills & Certificates',
+    subtitle:
+      'Core technical matrix spanning WebGL graphics, frontend architecture, spatial data, and verified credentials.',
+  },
+
   projects: [
     {
       id: 'stratum-city',
@@ -333,6 +354,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       issuer: 'Bruno Simon Academy',
       year: '2025',
       credentialId: 'TJ-2025-8841',
+      companyIcon: '',
       image: '/assets/certificate-preview.svg',
     },
     {
@@ -341,6 +363,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       issuer: 'Coursera / Meta',
       year: '2024',
       credentialId: 'META-FE-4920',
+      companyIcon: '',
       image: '/assets/certificate-preview.svg',
     },
     {
@@ -349,6 +372,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       issuer: 'Amazon Web Services',
       year: '2023',
       credentialId: 'AWS-CCP-7392',
+      companyIcon: '',
       image: '/assets/certificate-preview.svg',
     },
     {
@@ -357,6 +381,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
       issuer: 'Google Career Certificates',
       year: '2023',
       credentialId: 'GUX-2023-1184',
+      companyIcon: '',
       image: '/assets/certificate-preview.svg',
     },
   ],

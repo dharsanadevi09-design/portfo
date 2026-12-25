@@ -1,7 +1,7 @@
 import { DEFAULT_PORTFOLIO_DATA } from '../data/defaultPortfolioData';
 import { isSupabaseConfigured, supabase } from './supabaseClient';
 
-export const PORTFOLIO_STORAGE_KEY = 'portfolio_cms_data_v6';
+export const PORTFOLIO_STORAGE_KEY = 'portfolio_cms_data_v7';
 export const INBOX_STORAGE_KEY = 'portfolio_contact_inbox_v2';
 export const ADMIN_PASS_SESSION_KEY = 'portfolio_admin_session_pass_v1';
 
@@ -92,6 +92,9 @@ export async function fetchPortfolioFromSupabase() {
       home: mergeDeep(DEFAULT_PORTFOLIO_DATA.home, settingsMap.home),
       resume: mergeDeep(DEFAULT_PORTFOLIO_DATA.resume, settingsMap.resume),
       about: mergeDeep(DEFAULT_PORTFOLIO_DATA.about, settingsMap.about),
+      projectsHeader: mergeDeep(DEFAULT_PORTFOLIO_DATA.projectsHeader, settingsMap.projectsHeader),
+      experienceHeader: mergeDeep(DEFAULT_PORTFOLIO_DATA.experienceHeader, settingsMap.experienceHeader),
+      skillsHeader: mergeDeep(DEFAULT_PORTFOLIO_DATA.skillsHeader, settingsMap.skillsHeader),
       contact: mergeDeep(DEFAULT_PORTFOLIO_DATA.contact, settingsMap.contact),
       footer: mergeDeep(DEFAULT_PORTFOLIO_DATA.footer, settingsMap.footer),
       services: (servicesRes.data || []).map((s) => ({
@@ -152,6 +155,7 @@ export async function fetchPortfolioFromSupabase() {
         issuer: c.issuer,
         year: c.year,
         credentialId: c.credential_id || '',
+        companyIcon: c.company_icon || '',
         image: c.image || '/assets/certificate-preview.svg',
       })),
     };

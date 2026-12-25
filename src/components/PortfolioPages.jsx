@@ -105,16 +105,18 @@ export function ProjectsPage({ data, onSelectProject }) {
     return (data.projects || []).filter((p) => p.category === activeCategory);
   }, [data.projects, activeCategory]);
 
+  const header = data.projectsHeader || {
+    eyebrow: '03 / Projects',
+    title: 'Selected 3D Work',
+    subtitle:
+      'Filter by discipline or click any project card to inspect full architecture notes, metrics, and technical stack.',
+  };
+
   return (
     <div>
-      <p className="eyebrow">03 / Projects</p>
-      <h1 className="page-title">
-        Selected <span className="accent">3D Work</span>
-      </h1>
-      <p className="page-lead">
-        Filter by discipline or click any project card to inspect full architecture notes, metrics,
-        and technical stack.
-      </p>
+      <p className="eyebrow">{header.eyebrow}</p>
+      <h1 className="page-title">{header.title}</h1>
+      <p className="page-lead">{header.subtitle}</p>
 
       <div className="filter-row" role="tablist" aria-label="Project categories">
         {categories.map((cat) => (
@@ -178,15 +180,18 @@ export function ProjectsPage({ data, onSelectProject }) {
 
 /** 04 / EXPERIENCE PAGE — Includes EDUCATION inside the same page */
 export function ExperiencePage({ data }) {
+  const header = data.experienceHeader || {
+    eyebrow: '04 / Experience & Education',
+    title: 'Career & Education',
+    subtitle:
+      'Professional timeline alongside academic background and foundational engineering milestones.',
+  };
+
   return (
     <div>
-      <p className="eyebrow">04 / Experience &amp; Education</p>
-      <h1 className="page-title">
-        Career &amp; <span className="accent">Education</span>
-      </h1>
-      <p className="page-lead">
-        Professional timeline alongside academic background and foundational engineering milestones.
-      </p>
+      <p className="eyebrow">{header.eyebrow}</p>
+      <h1 className="page-title">{header.title}</h1>
+      <p className="page-lead">{header.subtitle}</p>
 
       <h2 className="section-subhead" style={{ marginTop: 12 }}>
         <Briefcase size={20} style={{ color: 'var(--accent)' }} />
@@ -245,16 +250,18 @@ export function ExperiencePage({ data }) {
 
 /** 05 / SKILLS PAGE — Includes CERTIFICATES inside the same page */
 export function SkillsPage({ data, onViewCertificate }) {
+  const header = data.skillsHeader || {
+    eyebrow: '05 / Skills & Certificates',
+    title: 'Skills & Certificates',
+    subtitle:
+      'Core technical matrix spanning WebGL graphics, frontend architecture, spatial data, and verified credentials.',
+  };
+
   return (
     <div>
-      <p className="eyebrow">05 / Skills &amp; Certificates</p>
-      <h1 className="page-title">
-        Skills &amp; <span className="accent">Certificates</span>
-      </h1>
-      <p className="page-lead">
-        Core technical matrix spanning WebGL graphics, frontend architecture, spatial data, and
-        verified credentials.
-      </p>
+      <p className="eyebrow">{header.eyebrow}</p>
+      <h1 className="page-title">{header.title}</h1>
+      <p className="page-lead">{header.subtitle}</p>
 
       <h2 className="section-subhead" style={{ marginTop: 12 }}>
         <span className="dot" />
@@ -263,22 +270,13 @@ export function SkillsPage({ data, onViewCertificate }) {
       <div className="skills-grid-2">
         {(data.skills || []).map((skill) => (
           <article key={skill.id} className="surface-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
-              <div>
-                <p className="mono" style={{ fontSize: '0.68rem', color: 'var(--accent)', marginBottom: 4 }}>
-                  {skill.axis}
-                </p>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.16rem' }}>
-                  {skill.domain}
-                </h3>
-              </div>
-              <span className="mono" style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--accent)' }}>
-                {skill.score}%
-              </span>
-            </div>
-
-            <div className="skill-bar" aria-hidden="true">
-              <div className="skill-bar-fill" style={{ width: `${Math.min(100, Math.max(0, Number(skill.score) || 0))}%` }} />
+            <div style={{ marginBottom: 10 }}>
+              <p className="mono" style={{ fontSize: '0.68rem', color: 'var(--accent)', marginBottom: 4 }}>
+                {skill.axis}
+              </p>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.16rem' }}>
+                {skill.domain}
+              </h3>
             </div>
 
             <p style={{ fontSize: '0.86rem', color: 'var(--light-muted)', lineHeight: 1.55, marginBottom: 14 }}>
@@ -302,8 +300,12 @@ export function SkillsPage({ data, onViewCertificate }) {
         {(data.certificates || []).map((cert) => (
           <article key={cert.id} className="surface-card cert-card">
             <div>
-              <div className="cert-icon-box">
-                <Award size={20} />
+              <div className={`cert-icon-box ${cert.companyIcon ? 'has-image' : ''}`}>
+                {cert.companyIcon ? (
+                  <img src={cert.companyIcon} alt={`${cert.issuer} logo`} className="cert-company-logo" />
+                ) : (
+                  <Award size={20} />
+                )}
               </div>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', lineHeight: 1.32, marginBottom: 6 }}>
                 {cert.title}

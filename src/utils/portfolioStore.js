@@ -168,23 +168,45 @@ export async function fetchPortfolioFromSupabase() {
   }
 }
 
-/** Public contact form submission -> Supabase public.contact_messages */
+/** Public contact form submission -> saves to DB AND invokes dual-email Edge Function */
 export async function submitContactMessageToSupabase(msg) {
   const id = makeId('msg');
   if (!isSupabaseConfigured || !supabase) {
     return { ok: false, error: 'Database is not configured.' };
   }
-  const { error } = await supabase.from('contact_messages').insert({
+
+  const cleanPayload = {
     id,
     name: msg.name.trim(),
     email: msg.email.trim(),
     subject: (msg.subject || '').trim(),
     message: msg.message.trim(),
-  });
+  };
+
+  const { error } = await supabase.from('contact_messages').insert(cleanPayload);
   if (error) {
     return { ok: false, error: error.message };
   }
-  return { ok: true, id };
+
+  // Trigger dual email notifications (Admin alert + User "received" confirmation)
+  let emailStatus = { ok: false, adminSent: false, userSent: false };
+  try {
+    const { data, error: fnError } = await supabase.functions.invoke('send-contact-emails', {
+      body: {
+        name: cleanPayload.name,
+        email: cleanPayload.email,
+        subject: cleanPayload.subject,
+        message: cleanPayload.message,
+      },
+    });
+    if (!fnError && data) {
+      emailStatus = data;
+    }
+  } catch {
+    // Message is already safely saved in contact_messages
+  }
+
+  return { ok: true, id, emailStatus };
 }
 
 /** Admin login verified server-side against bcrypt hash in private.admin_config */

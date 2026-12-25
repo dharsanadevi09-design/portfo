@@ -352,6 +352,7 @@ export function ContactPage({ data, onSubmitMessage }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [sent, setSent] = useState(false);
+  const [sentConfirmation, setSentConfirmation] = useState('');
 
   const handleCopy = async () => {
     try {
@@ -373,6 +374,12 @@ export function ContactPage({ data, onSubmitMessage }) {
       if (res && res.ok === false) {
         setSubmitError(res.error || 'Could not send message. Please try again.');
       } else {
+        const userGotMail = Boolean(res?.emailStatus?.userSent);
+        setSentConfirmation(
+          userGotMail
+            ? 'Thank you for reaching out. Your message has been received and a confirmation email was sent to your inbox.'
+            : 'Thank you for reaching out. Your message has been received.'
+        );
         setForm({ name: '', email: '', subject: '', message: '' });
         setSent(true);
       }
@@ -444,7 +451,7 @@ export function ContactPage({ data, onSubmitMessage }) {
                 Message Sent
               </h3>
               <p style={{ color: 'var(--light-muted)', fontSize: '0.92rem', marginBottom: 18 }}>
-                Thank you for reaching out. Your message has been received.
+                {sentConfirmation || 'Thank you for reaching out. Your message has been received.'}
               </p>
               <button type="button" className="btn btn-outline btn-sm" onClick={() => setSent(false)}>
                 Send Another Message

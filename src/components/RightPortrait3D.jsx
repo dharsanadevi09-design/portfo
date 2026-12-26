@@ -62,7 +62,7 @@ export default function RightPortrait3D({ brand }) {
     container.appendChild(renderer.domElement);
 
     const floorGroup = new THREE.Group();
-    floorGroup.position.y = -2.42;
+    floorGroup.position.y = -2.12;
     scene.add(floorGroup);
 
     // Outer solid gold floor halo ring right beneath her shoes
@@ -216,7 +216,7 @@ export default function RightPortrait3D({ brand }) {
             }}
           >
             <img
-              src={brand.heroPhoto || '/assets/my-3d-avatar-full.jpg'}
+              src={brand.heroPhoto || '/assets/my-3d-avatar-full.png'}
               alt={`${brand.name || 'Portfolio'} standing 3D avatar`}
               className="standing-figure-img"
             />

@@ -12,7 +12,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
     availability: 'Available for Projects & Roles',
     location: 'Bengaluru, India',
     coordinates: '12.9716° N · 77.5946° E',
-    heroPhoto: '/assets/my-3d-avatar-full.jpg',
+    heroPhoto: '/assets/my-3d-avatar-full.png',
     heroPhotoLabel: '3D AVATAR',
   },
 

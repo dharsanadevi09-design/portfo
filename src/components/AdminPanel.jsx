@@ -451,7 +451,7 @@ export default function AdminPanel({
                       <button
                         type="button"
                         className="btn btn-outline btn-sm"
-                        onClick={() => setSectionField('brand', 'heroPhoto', '/assets/my-3d-avatar-full.jpg')}
+                        onClick={() => setSectionField('brand', 'heroPhoto', '/assets/my-3d-avatar-full.png')}
                       >
                         Full-Body 3D Avatar
                       </button>

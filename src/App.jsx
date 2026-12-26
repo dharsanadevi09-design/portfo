@@ -225,7 +225,7 @@ export default function App() {
             <button type="button" className="brand-btn" onClick={() => navigate('home')}>
               <span className="header-avatar-ring">
                 <img
-                  src={data.brand.heroPhoto || '/assets/my-3d-avatar.jpg'}
+                  src="/assets/my-3d-avatar.jpg"
                   alt={data.brand.name || 'Avatar'}
                   className="header-avatar-img"
                 />
@@ -278,10 +278,10 @@ export default function App() {
           </div>
         )}
 
-        {/* Main Split Page Shell: Dedicated Page (Left) + Persistent 3D Animated Avatar (Right) */}
-        <main className="page-shell">
+        {/* Main Split Page Shell: Dedicated Page (Left) + Full-Body Standing 3D Avatar (Right) */}
+        <main className={`page-shell ${route === 'home' ? 'page-shell-home' : ''}`}>
           <div className="container">
-            <div className="split-grid">
+            <div className={`split-grid ${route === 'home' ? 'split-grid-home' : ''}`}>
               <section key={route} className="page-main-column">
                 {route === 'home' && (
                   <HomePage

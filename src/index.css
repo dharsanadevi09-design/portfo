@@ -343,21 +343,33 @@ img {
   gap: 6px;
 }
 
-/* Split Workspace Layout: Left Content Page + Right Persistent 3D Animated Person Stage */
+/* Split Workspace Layout: Left Content Page + Right Full-Body Standing 3D Avatar */
 .page-shell {
   flex: 1;
-  padding-top: calc(var(--nav-height) + 28px);
-  padding-bottom: 48px;
+  padding-top: calc(var(--nav-height) + 20px);
+  padding-bottom: 36px;
   display: flex;
   align-items: stretch;
 }
 
+.page-shell-home {
+  min-height: calc(100vh - var(--nav-height));
+  padding-top: calc(var(--nav-height) + 10px);
+  padding-bottom: 18px;
+  display: flex;
+  align-items: center;
+}
+
 .split-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(300px, 410px);
-  gap: 44px;
+  grid-template-columns: minmax(0, 1.22fr) minmax(360px, 460px);
+  gap: 48px;
   align-items: start;
   width: 100%;
+}
+
+.split-grid-home {
+  align-items: center;
 }
 
 .page-main-column {
@@ -365,136 +377,131 @@ img {
   animation: pageEnter 0.4s var(--ease);
 }
 
-/* Sticky Right-Side Frameless 3D Animated Character Stage — visible on EVERY page */
+/* Sticky Right-Side Full-Body Standing 3D Avatar Stage — visible on EVERY desktop page */
 .portrait-rail-column {
   position: sticky;
-  top: calc(var(--nav-height) + 12px);
+  top: calc(var(--nav-height) + 8px);
   align-self: start;
   display: flex;
   justify-content: center;
+  align-items: flex-end;
 }
 
-.character-3d-stage {
+.split-grid-home .portrait-rail-column {
+  position: relative;
+  top: 0;
+  align-self: end;
+}
+
+.standing-3d-stage {
   position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
+  height: min(760px, calc(100vh - var(--nav-height) - 24px));
   min-height: 540px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 10px;
+  align-items: flex-end;
+  justify-content: center;
   overflow: visible;
 }
 
-.character-gold-halo {
+.standing-gold-glow {
   position: absolute;
-  top: 44%;
+  top: 38%;
   left: 50%;
   width: 340px;
-  height: 360px;
+  height: 480px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
-    circle,
-    rgba(255, 201, 40, 0.32) 0%,
-    rgba(255, 201, 40, 0.1) 42%,
-    transparent 72%
+    ellipse,
+    rgba(255, 201, 40, 0.24) 0%,
+    rgba(255, 201, 40, 0.08) 44%,
+    transparent 74%
   );
-  filter: blur(28px);
+  filter: blur(36px);
   pointer-events: none;
   z-index: 0;
-  animation: haloPulse 4.6s ease-in-out infinite;
+  animation: haloPulse 5.2s ease-in-out infinite;
 }
 
-.character-webgl-aura {
+.standing-floor-shadow {
   position: absolute;
-  inset: -18px -28px 18px -28px;
+  bottom: 28px;
+  left: 50%;
+  width: 240px;
+  height: 36px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(255, 201, 40, 0.14) 55%,
+    transparent 76%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.standing-webgl-layer {
+  position: absolute;
+  inset: 0;
   z-index: 1;
   pointer-events: none;
 }
 
-.character-float-shell {
+/* Anchored at feet (transform-origin: center bottom) so shoes stay planted on the 3D ring! */
+.standing-figure-shell {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: 400px;
-  animation: characterBreathe 5.2s ease-in-out infinite;
-  will-change: transform;
-}
-
-.character-tilt-plane {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  transition: transform 0.14s ease-out;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-/* Soft radial + bottom mask blends the #1C1D20 portrait backdrop invisibly into the page! */
-.character-3d-img {
-  width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: standingBreathe 5.4s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.standing-figure-parallax {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: center bottom;
+  transition: transform 0.16s ease-out;
+  will-change: transform;
+}
+
+/* Feathered outer mask blends the flat #1C1D20 studio backdrop seamlessly into the page */
+.standing-figure-img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center bottom;
   user-select: none;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(
-    ellipse 74% 78% at 50% 47%,
-    #000 58%,
-    rgba(0, 0, 0, 0.72) 78%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 74% 78% at 50% 47%,
-    #000 58%,
-    rgba(0, 0, 0, 0.72) 78%,
-    transparent 100%
-  );
-  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.52));
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 94%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 94%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
 }
 
-.character-caption-pill {
-  position: relative;
-  z-index: 3;
-  margin-top: -28px;
-  width: 92%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background: rgba(28, 29, 32, 0.86);
-  border: 1px solid var(--accent-border);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
-}
-
-.character-cap-left {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  min-width: 0;
-}
-
-.character-cap-name {
-  font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--light);
-  line-height: 1.2;
-}
-
-.character-cap-role {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  color: var(--light-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 210px;
+@keyframes standingBreathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(0px) scaleY(1.012);
+  }
 }
 
 .gold-chip {
@@ -665,11 +672,10 @@ img {
 
 /* Home Page Specific */
 .home-hero-block {
-  min-height: calc(100vh - var(--nav-height) - 180px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 24px 0;
+  padding: 20px 0;
 }
 
 .home-title {
@@ -1425,17 +1431,28 @@ img {
   .mobile-toggle {
     display: inline-flex;
   }
+  .page-shell-home {
+    min-height: auto;
+    padding-top: calc(var(--nav-height) + 22px);
+    padding-bottom: 24px;
+    align-items: flex-start;
+  }
   .split-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
   }
+  .split-grid-home .portrait-rail-column,
   .portrait-rail-column {
     position: relative;
     top: 0;
     order: 2;
-    max-width: 360px;
+    max-width: 340px;
     width: 100%;
     margin: 0 auto;
+  }
+  .standing-3d-stage {
+    height: 480px;
+    min-height: 420px;
   }
   .admin-layout {
     grid-template-columns: 1fr;

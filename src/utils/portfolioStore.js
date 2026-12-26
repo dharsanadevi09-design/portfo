@@ -1,7 +1,7 @@
 import { DEFAULT_PORTFOLIO_DATA } from '../data/defaultPortfolioData';
 import { isSupabaseConfigured, supabase } from './supabaseClient';
 
-export const PORTFOLIO_STORAGE_KEY = 'portfolio_cms_data_v7';
+export const PORTFOLIO_STORAGE_KEY = 'portfolio_cms_data_v8';
 export const INBOX_STORAGE_KEY = 'portfolio_contact_inbox_v2';
 export const ADMIN_PASS_SESSION_KEY = 'portfolio_admin_session_pass_v1';
 

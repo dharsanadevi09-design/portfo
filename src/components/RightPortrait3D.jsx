@@ -48,8 +48,8 @@ export default function RightPortrait3D({ brand }) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 50);
-    camera.position.set(0, 1.15, 7.6);
-    camera.lookAt(0, -0.3, 0);
+    camera.position.set(0, 1.45, 7.4);
+    camera.lookAt(0, -0.35, 0);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -61,18 +61,32 @@ export default function RightPortrait3D({ brand }) {
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
+    // Exact projected floor center = bottom: 20.9% (front edge 6.95%, back edge 30.5%)
     const floorGroup = new THREE.Group();
-    floorGroup.position.y = -2.12;
+    floorGroup.position.y = -2.2;
     scene.add(floorGroup);
 
-    // Outer solid gold floor halo ring right beneath her shoes
-    const outerRingGeo = new THREE.RingGeometry(1.52, 1.58, 96);
+    // Subtle translucent gold glowing platform disc beneath her shoes
+    const discGeo = new THREE.CircleGeometry(1.52, 96);
+    discGeo.rotateX(-Math.PI / 2);
+    const discMat = new THREE.MeshBasicMaterial({
+      color: 0xffc928,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.08,
+      depthWrite: false,
+    });
+    const disc = new THREE.Mesh(discGeo, discMat);
+    floorGroup.add(disc);
+
+    // Outer solid gold floor halo ring right around her shoes
+    const outerRingGeo = new THREE.RingGeometry(1.48, 1.56, 96);
     outerRingGeo.rotateX(-Math.PI / 2);
     const outerRingMat = new THREE.MeshBasicMaterial({
       color: 0xffc928,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.85,
     });
     const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
     floorGroup.add(outerRing);
@@ -179,6 +193,8 @@ export default function RightPortrait3D({ brand }) {
       window.removeEventListener('resize', handleResize);
       outerRingGeo.dispose();
       outerRingMat.dispose();
+      discGeo.dispose();
+      discMat.dispose();
       innerRingGeo.dispose();
       innerRingMat.dispose();
       tickGeo.dispose();

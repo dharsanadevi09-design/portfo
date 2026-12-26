@@ -344,32 +344,33 @@ img {
 }
 
 /* Split Workspace Layout: Left Content Page + Right Full-Body Standing 3D Avatar */
+/* ALL desktop pages (including Home) start cleanly from the top below the header */
 .page-shell {
   flex: 1;
-  padding-top: calc(var(--nav-height) + 20px);
-  padding-bottom: 36px;
+  padding-top: calc(var(--nav-height) + 28px);
+  padding-bottom: 44px;
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
 }
 
 .page-shell-home {
   min-height: calc(100vh - var(--nav-height));
-  padding-top: calc(var(--nav-height) + 12px);
-  padding-bottom: 24px;
+  padding-top: calc(var(--nav-height) + 28px);
+  padding-bottom: 36px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .split-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(340px, 440px);
+  grid-template-columns: minmax(0, 1.2fr) minmax(350px, 440px);
   gap: 44px;
   align-items: start;
   width: 100%;
 }
 
 .split-grid-home {
-  align-items: center;
+  align-items: start;
 }
 
 .page-main-column {
@@ -377,40 +378,38 @@ img {
   animation: pageEnter 0.4s var(--ease);
 }
 
-/* Sticky Right-Side Full-Body Standing 3D Avatar Stage — visible on EVERY desktop page */
+/* Sticky Right-Side Full-Body Standing 3D Avatar Stage — aligned from TOP on ALL pages */
 .portrait-rail-column {
   position: sticky;
-  top: calc(var(--nav-height) + 12px);
+  top: calc(var(--nav-height) + 20px);
   align-self: start;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .split-grid-home .portrait-rail-column {
-  position: relative;
-  top: 0;
-  align-self: center;
+  position: sticky;
+  top: calc(var(--nav-height) + 20px);
+  align-self: start;
 }
 
 .standing-3d-stage {
   position: relative;
   width: 100%;
   max-width: 440px;
-  height: min(650px, calc(100vh - var(--nav-height) - 48px));
-  min-height: 500px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  height: min(600px, calc(100vh - var(--nav-height) - 52px));
+  min-height: 480px;
+  display: block;
   overflow: visible;
 }
 
 .standing-gold-glow {
   position: absolute;
-  top: 38%;
+  top: 40%;
   left: 50%;
-  width: 340px;
-  height: 480px;
+  width: 300px;
+  height: 420px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
@@ -425,21 +424,22 @@ img {
   animation: haloPulse 5.2s ease-in-out infinite;
 }
 
+/* Positioned mathematically right on top of the 3D floor ring center (bottom: 20.9%) */
 .standing-floor-shadow {
   position: absolute;
-  bottom: 4px;
+  bottom: 16.5%;
   left: 50%;
-  width: 220px;
-  height: 30px;
+  width: 190px;
+  height: 28px;
   transform: translateX(-50%);
   border-radius: 50%;
   background: radial-gradient(
     ellipse,
-    rgba(0, 0, 0, 0.65) 0%,
-    rgba(255, 201, 40, 0.14) 55%,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(255, 201, 40, 0.16) 55%,
     transparent 76%
   );
-  filter: blur(8px);
+  filter: blur(7px);
   pointer-events: none;
   z-index: 1;
 }
@@ -451,12 +451,14 @@ img {
   pointer-events: none;
 }
 
-/* Anchored at feet (transform-origin: center bottom) so shoes stay planted on the 3D ring! */
+/* Shoes planted directly on top of the 3D floor circle (bottom: 18.8% sits between front 6.95% and back 30.5%) */
 .standing-figure-shell {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18.8%;
+  height: 80%;
   z-index: 2;
-  height: 100%;
-  width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -663,12 +665,12 @@ img {
   border-color: var(--accent-border);
 }
 
-/* Home Page Specific */
+/* Home Page Specific — starts cleanly at top aligned with avatar */
 .home-hero-block {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 20px 0;
+  justify-content: flex-start;
+  padding: 10px 0 36px;
 }
 
 .home-title {
